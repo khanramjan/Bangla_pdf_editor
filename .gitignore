@@ -1,0 +1,11 @@
+.venv/
+.venv-linux/
+__pycache__/
+.pytest_cache/
+.DS_Store
+fonts/
+*.ttf
+*.otf
+*.TTF
+*.OTF
+*.pdf

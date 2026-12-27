@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bangla PDF editor</title>
+<link rel="stylesheet" href="style.css">
+<script src="app.js" defer></script>
+</head>
+<body>
+<header>
+  <button id="open" class="primary">Open PDF</button>
+  <button id="fonts">Fonts</button>
+  <button id="undo" disabled>Undo</button>
+  <button id="save" disabled>Save as new PDF</button>
+  <span id="file-name"></span>
+  <span class="grow"></span>
+  <span id="page-tools" hidden>
+    <button id="previous" aria-label="Previous page">‹</button>
+    <span id="page-number"></span>
+    <button id="next" aria-label="Next page">›</button>
+    <button id="zoom-out" aria-label="Zoom out">−</button>
+    <button id="zoom-in" aria-label="Zoom in">+</button>
+  </span>
+</header>
+<p id="notice" role="status" hidden></p>
+<main>
+  <section id="viewer">
+    <div id="empty">
+      <h1>Open a PDF to start</h1>
+      <p>Drop a file here, or press Open PDF. Then click the line you want to change.</p>
+      <p>Your file stays on this Mac, and the original is never changed.</p>
+    </div>
+    <div id="page" hidden><img id="picture" alt="Page of the open PDF"><div id="boxes"></div></div>
+  </section>
+  <aside id="editor" hidden aria-label="Edit line">
+    <h2>Edit line</h2>
+    <p id="locked" hidden></p>
+    <div id="editor-body">
+      <h3>Now</h3>
+      <div class="strip"><img id="before" alt="The line now"></div>
+      <h3>New text</h3>
+      <div id="pieces"></div>
+      <button id="add-piece" class="quiet">Add a part</button>
+      <h3>Position</h3>
+      <div id="align" class="choices" role="group" aria-label="Position">
+        <button data-align="left">Left</button><button data-align="center">Center</button>
+        <button data-align="right">Right</button><button data-align="justify">Full width</button>
+      </div>
+      <h3>Preview</h3>
+      <div class="strip"><img id="after" alt="The line after your change"></div>
+      <p id="message" role="status" hidden></p>
+      <div id="fit" class="choices" role="group" aria-label="Make it fit" hidden>
+        <button data-fit="keep">Same size</button><button data-fit="narrow">Narrower</button>
+        <button data-fit="reduce">Smaller size</button>
+      </div>
+      <div id="confirm" hidden>
+        <p>The text is empty. Remove this line?</p>
+        <button id="confirm-remove" class="danger">Remove line</button>
+      </div>
+    </div>
+    <footer><button id="cancel">Cancel</button><button id="apply" class="primary" disabled>Apply</button></footer>
+  </aside>
+</main>
+<dialog id="font-dialog" aria-label="Fonts">
+  <h2>Fonts</h2>
+  <p>Fonts installed on this Mac are found by themselves. You can also add a TTF or OTF file here.</p>
+  <p><button id="add-font" class="primary">Add font file</button> <button id="refresh-fonts">Look again</button></p>
+  <p id="font-message" role="status" hidden></p>
+  <h3>Bangla fonts found</h3>
+  <ul id="font-list"></ul>
+  <footer><button id="close-fonts">Close</button></footer>
+</dialog>
+<input type="file" id="pdf-input" accept="application/pdf,.pdf" hidden>
+<input type="file" id="font-input" accept=".ttf,.otf" multiple hidden>
+</body>
+</html>
